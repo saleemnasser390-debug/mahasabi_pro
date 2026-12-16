@@ -7,8 +7,8 @@ class Fmt {
   static final DateFormat _dt = DateFormat('yyyy/MM/dd  HH:mm', 'en');
   static final DateFormat _d = DateFormat('yyyy/MM/dd', 'en');
 
-  static String num(num v) => _n.format(v);
-  static String money(num v) => '${_n.format(v)} $currency';
+  static String number(num v) => _n.format(v);
+static String money(num v) => '${_n.format(v)} $currency';
   static String dateTime(String iso) {
     final d = DateTime.tryParse(iso);
     return d == null ? iso : _dt.format(d);
