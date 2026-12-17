@@ -57,8 +57,8 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
               dense: true,
               contentPadding: EdgeInsets.zero,
               title: Text('${it['productName']}'),
-              subtitle: Text('${it['qty']} × ${Fmt.num(it['unitPrice'] as num)}${(it['returnedQty'] as int) > 0 ? '  (مرتجع ${it['returnedQty']})' : ''}'),
-              trailing: Text(Fmt.num(it['lineTotal'] as num), style: const TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text('${it['qty']} × ${Fmt.number(it['unitPrice'] as num)}${(it['returnedQty'] as int) > 0 ? '  (مرتجع ${it['returnedQty']})' : ''}'),
+              trailing: Text(Fmt.number(it['lineTotal'] as num), style: const TextStyle(fontWeight: FontWeight.bold)),
             ),
           const Divider(),
           if ((inv['discount'] as num) > 0) Text('الخصم: ${Fmt.money(inv['discount'] as num)}'),
@@ -234,7 +234,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                         title: Text('${r['invoiceNumber']}  •  ${Fmt.money(r['total'] as num)}', style: const TextStyle(fontWeight: FontWeight.bold)),
                         subtitle: Text('${Fmt.dateTime(r['createdAt'] as String)}${r['partyName'] != null ? '\n${r['partyName']}' : ''}'),
                         trailing: r['invoiceType'] == 'sale' && rest > 0.001
-                            ? Chip(label: Text('آجل ${Fmt.num(rest)}', style: const TextStyle(fontSize: 11, color: Colors.black)), backgroundColor: AppTheme.maintenanceAmber, visualDensity: VisualDensity.compact)
+                            ? Chip(label: Text('آجل ${Fmt.number(rest)}', style: const TextStyle(fontSize: 11, color: Colors.black)), backgroundColor: AppTheme.maintenanceAmber, visualDensity: VisualDensity.compact)
                             : const Icon(Icons.chevron_left),
                       ),
                     );
