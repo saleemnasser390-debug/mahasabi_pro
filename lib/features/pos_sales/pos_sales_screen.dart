@@ -260,7 +260,7 @@ class _PosSalesScreenState extends State<PosSalesScreen> {
                       title: Text('${it['productName']}', maxLines: 1, overflow: TextOverflow.ellipsis),
                       subtitle: GestureDetector(
                         onTap: () => _editPrice(i),
-                        child: Text('${Fmt.num(it['unitPrice'] as double)} × ${it['qty']} = ${Fmt.num((it['qty'] as int) * (it['unitPrice'] as double))}  ✎'),
+                        child: Text('${Fmt.num(it['unitPrice'] as double)} × ${it['qty']} = ${Fmt.number((it['qty'] as int) * (it['unitPrice'] as double))}  ✎'),
                       ),
                       trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                         IconButton(visualDensity: VisualDensity.compact, icon: const Icon(Icons.remove_circle_outline), onPressed: () => _changeQty(i, -1)),
