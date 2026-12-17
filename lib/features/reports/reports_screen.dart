@@ -136,7 +136,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                       for (final d in _days)
                         Expanded(
                           child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-                            Text(Fmt.num(d.total), style: const TextStyle(fontSize: 8.5, color: Colors.white60)),
+                            Text(Fmt.number(d.total), style: const TextStyle(fontSize: 8.5, color: Colors.white60)),
                             const SizedBox(height: 2),
                             Container(
                               height: 80 * (d.total.abs() / maxDay) + 2,
