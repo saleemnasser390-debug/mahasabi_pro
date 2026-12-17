@@ -71,8 +71,8 @@ class ReceiptService {
             child: pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.start, children: [
               pw.Text('${it['productName']}', style: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold)),
               pw.Row(mainAxisAlignment: pw.MainAxisAlignment.spaceBetween, children: [
-                pw.Text('${it['qty']} × ${Fmt.num((it['unitPrice'] as num))}', style: const pw.TextStyle(fontSize: 9)),
-                pw.Text(Fmt.num((it['lineTotal'] as num)), style: const pw.TextStyle(fontSize: 10)),
+                pw.Text('${it['qty']} × ${Fmt.number((it['unitPrice'] as num))}', style: const pw.TextStyle(fontSize: 9)),
+                pw.Text(Fmt.number((it['lineTotal'] as num)), style: const pw.TextStyle(fontSize: 10)),
               ]),
             ]),
           ),
@@ -113,7 +113,7 @@ class ReceiptService {
       ..writeln(Fmt.dateTime(inv['createdAt'] as String))
       ..writeln('────────────');
     for (final it in items) {
-      b.writeln('• ${it['productName']}  ${it['qty']} × ${Fmt.num(it['unitPrice'] as num)} = ${Fmt.num(it['lineTotal'] as num)}');
+      b.writeln('• ${it['productName']}  ${it['qty']} × ${Fmt.number(it['unitPrice'] as num)} = ${Fmt.num(it['lineTotal'] as num)}');
     }
     b
       ..writeln('────────────')
