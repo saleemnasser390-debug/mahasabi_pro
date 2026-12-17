@@ -136,9 +136,9 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
     final delivered = t['status'] == 'delivered';
     final techCtrl = TextEditingController(text: '${t['technicianName'] ?? ''}');
     final diagCtrl = TextEditingController(text: '${t['diagnosis'] ?? ''}');
-    final partsCtrl = TextEditingController(text: Fmt.num(t['partsCost'] as num).replaceAll(',', ''));
-    final laborCtrl = TextEditingController(text: Fmt.num(t['laborCost'] as num).replaceAll(',', ''));
-    final discCtrl = TextEditingController(text: Fmt.num(t['discount'] as num).replaceAll(',', ''));
+    final partsCtrl = TextEditingController(text: Fmt.number(t['partsCost'] as num).replaceAll(',', ''));
+    final laborCtrl = TextEditingController(text: Fmt.number(t['laborCost'] as num).replaceAll(',', ''));
+    final discCtrl = TextEditingController(text: Fmt.number(t['discount'] as num).replaceAll(',', ''));
     String status = t['status'] as String;
     final deposit = (t['paidDeposit'] as num).toDouble();
 
